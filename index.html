@@ -3,16 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0b0e" />
-    <meta name="description" content="Strategy Scale Dashboard — your private agency operating system." />
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="description" content="Strategy Scale — a calmer agency workspace." />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>Strategy Scale Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      // Set the saved theme before React loads to avoid a light/dark flash.
+      try {
+        const saved = JSON.parse(localStorage.getItem('strategy-scale-appearance-v1') || '{}');
+        const mode = saved.mode === 'dark' ? 'dark' : saved.mode === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.osTheme = mode;
+        if (/^#[0-9a-f]{6}$/i.test(saved.accent || '')) {
+          const color = saved.accent.toLowerCase();
+          const toRgb = [1,3,5].map(i => parseInt(color.slice(i,i+2),16));
+          const linear = toRgb.map(n => { const x=n/255; return x<=0.04045?x/12.92:((x+.055)/1.055)**2.4 });
+          const lum=.2126*linear[0]+.7152*linear[1]+.0722*linear[2];
+          document.documentElement.style.setProperty('--os-accent',color);
+          document.documentElement.style.setProperty('--os-accent-rgb',toRgb.join(', '));
+          document.documentElement.style.setProperty('--os-on-accent',lum>.22?'#171717':'#ffffff');
+        }
+      } catch (_) { /* defaults remain valid */ }
+    </script>
+    <title>Strategy Scale</title>
   </head>
   <body>
     <div id="root"></div>
